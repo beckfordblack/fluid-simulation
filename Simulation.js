@@ -2,12 +2,12 @@ class Simulation {
     constructor() {
         this.particles = [];
 
-        this.AMOUNT_PARTICLES = 1000;
+        this.AMOUNT_PARTICLES = 2000;
         this.VELOCITY_DAMPING = 1;
         this.GRAVITY = new Vector2(0, 1)
-        this.REST_DENSITY = 40;
-        this.K_NEAR = 0.01;
-        this.K = 0.02;
+        this.REST_DENSITY = 10;
+        this.K_NEAR = 3;
+        this.K = 0.15;
         this.INTERACTION_RADIUS = 25;
 
         this.fluidHashGrid = new FluidHashGrid(this.INTERACTION_RADIUS);
@@ -16,7 +16,7 @@ class Simulation {
     }
 
     instantiateParticles() {
-        let offsetBetweenParticles = 15;
+        let offsetBetweenParticles = 10;
         let offsetAllParticles = new Vector2(200, 100);
 
         let xParticles = Math.sqrt(this.AMOUNT_PARTICLES);
