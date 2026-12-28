@@ -17,7 +17,7 @@ class Simulation {
 
     instantiateParticles() {
         let offsetBetweenParticles = 15;
-        let offsetAllParticles = new Vector2(750, 100);
+        let offsetAllParticles = new Vector2(200, 100);
 
         let xParticles = Math.sqrt(this.AMOUNT_PARTICLES);
         let yParticles = xParticles;
