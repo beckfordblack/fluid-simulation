@@ -1,18 +1,19 @@
 class Playground {
     constructor() {
         this.simulation = new Simulation();
+        this.mousePos = Vector2.Zero();
     }
 
     update(dt) {
-        this.simulation.update(dt);
+        this.simulation.update(0.25);
     }
 
     draw() {
         this.simulation.draw();
     }
 
-    onMouseMove(x, y) {
-        console.log("Mouse moved to: "+x+", "+y);
+    onMouseMove(position) {
+        this.mousePos = position;
     }
 
     onMouseDown(button) {
