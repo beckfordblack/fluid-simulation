@@ -1,52 +1,42 @@
-class Vector2 {
-    constructor(x, y) {
-        this.x = x;
-        this.y = y;
+class DrawUtils {
+    static drawPoint(position, radius, color) {
+        ctx.beginPath();
+        ctx.arc(position.x, position.y, radius, 0, Math.PI * 2, true)
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.closePath();
     }
 
-    Normalize() {
-        let lenght = this.Lenght();
-        this.x /= lenght;
-        this.y /= lenght
+    static strokePoint(position, radius, color) {
+        ctx.beginPath();
+        ctx.arc(position.x, position.y, radius, 0, Math.PI * 2, true)
+        ctx.strokeStyle = color;
+        ctx.stroke();
+        ctx.closePath();
     }
 
-    Lenght() {
-        return Math.sqrt(this.x * this.x + this.y * this.y)
+    static drawLine(startPosition, endPosition, color, lineThikness = 1) {
+        ctx.beginPath();
+        ctx.lineWidth = lineThikness;
+        ctx.moveTo(startPosition.x, startPosition.y);
+        ctx.lineTo(endPosition.x, endPosition.y)
+        ctx.strokeStyle = color;
+        ctx.stroke();
+        ctx.lineWidth = 1;
+        ctx.closePath();
     }
 
-    Lenght2() {
-        return this.x * this.x + this.y * this.y
+    static drawRect(start, size, color) {
+        ctx.beginPath();
+        ctx.strokeStyle = color;
+        ctx.rect(start.x, start.y, size.x, size.y);
+        ctx.stroke();
+        ctx.closePath();
     }
 
-    GetNormal() {
-        return Vector2(this.y, -this.x)
+    static drawText(position, size, color, text) {
+        ctx.font = size + "px Arial";
+        ctx.fillStyle = color;
+        ctx.fillText(text, position.x, position.y)
     }
-
-    Dot(vec) {
-        return this.x * vec.x + this.y * vec.y
-    }
-
-    Log() {
-        console.log("Vector2: ",this.x, this.y);
-    }
-
-    Cpy() {
-        return new Vector2(this.x, this.y)
-    }
-
-    static Zero() {
-        return new Vector2(0, 0)
-    }
-}
-
-function Add(vecA, vecB) {
-    return new Vector2(vecA.x + vecB.x, vecA.y + vecB.y)
-}
-
-function Sub(vecA, vecB) {
-    return new Vector2(vecA.x - vecB.x, vecA.y - vecB.y)
-}
-
-function Scale(vec, scalar) {
-    return new Vector2(vec.x * scalar, vec.y * scalar)
 }
