@@ -4,10 +4,10 @@ class Simulation {
 
         this.AMOUNT_PARTICLES = 2000;
         this.VELOCITY_DAMPING = 1;
-        this.GRAVITY = new Vector2(0, 1)
+        this.GRAVITY = new Vector2(-1, 0)
         this.REST_DENSITY = 10;
         this.K_NEAR = 3;
-        this.K = 0.15;
+        this.K = 0.3;
         this.INTERACTION_RADIUS = 25;
 
         this.fluidHashGrid = new FluidHashGrid(this.INTERACTION_RADIUS);
